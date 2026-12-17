@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitor de Applications | New Tech</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #17253b;
+  --muted: #68778d;
+  --blue: #2868d7;
+  --line: #e3e8f0;
+  --nav: #142b49;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+.layout { display: flex; min-height: 100vh; }
+aside {
+  width: 250px;
+  background: var(--nav);
+  color: white;
+  padding: 32px 22px;
+  position: fixed;
+  inset: 0 auto 0 0;
+}
+.brand {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #91baff;
+  font-weight: 700;
+  margin-bottom: 42px;
+}
+aside h2 { font-size: 19px; margin-bottom: 28px; }
+aside a {
+  display: block;
+  color: #c4d1e3;
+  text-decoration: none;
+  padding: 10px 12px;
+  margin: 4px 0;
+  border-radius: 7px;
+  font-size: 13px;
+}
+aside a:hover { background: #244366; color: white; }
+main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  max-width: 1200px;
+  padding: 48px 6%;
+}
+.hero {
+  background: var(--nav);
+  color: white;
+  padding: 58px;
+  border-radius: 18px;
+  margin-bottom: 34px;
+  position: relative;
+  overflow: hidden;
+}
+.hero:after {
+  content: "01";
+  position: absolute;
+  right: 30px;
+  bottom: -65px;
+  font-size: 230px;
+  font-weight: 800;
+  color: rgba(255,255,255,.045);
+}
+.eyebrow {
+  color: #9fc4ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.08;
+  margin: 20px 0;
+  max-width: 650px;
+}
+.hero p { color: #c8d6e9; max-width: 560px; }
+.tag {
+  display: inline-block;
+  border: 1px solid #5276a5;
+  color: #d7e7ff;
+  border-radius: 30px;
+  padding: 5px 12px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 24px;
+  scroll-margin-top: 25px;
+}
+.section-label {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+h2 { font-size: 25px; margin: 6px 0 20px; }
+h3 { font-size: 16px; margin-bottom: 8px; }
+p, li { color: var(--muted); font-size: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 20px;
+  background: #fff;
+}
+.metric { font-size: 32px; font-weight: 800; color: var(--blue); }
+.metric-label { font-size: 12px; color: var(--muted); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.step {
+  background: #f5f8fd;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.step span {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+}
+.step h3 { margin: 8px 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  background: #f0f4fa;
+  color: #344963;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+th, td { padding: 13px 12px; border-bottom: 1px solid var(--line); }
+td { color: var(--muted); }
+code {
+  background: #edf2fa;
+  color: #2458a8;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+.status {
+  color: #19744c;
+  background: #e5f6ed;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.review {
+  color: #94600d;
+  background: #fff3d8;
+}
+.progress {
+  height: 9px;
+  background: #e9eef5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.progress div { height: 100%; width: 100%; background: var(--blue); }
+.note {
+  background: #f0f5fd;
+  border-left: 3px solid var(--blue);
+  padding: 15px 18px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: #53647b;
+  margin-top: 18px;
+}
+ul { padding-left: 20px; }
+li { margin-bottom: 8px; }
+a.inline { color: var(--blue); }
+footer {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 25px;
+}
+@media(max-width:800px) {
+  aside {
+    position: static;
+    width: 100%;
+    padding: 18px;
+  }
+  aside h2 { margin: 8px 0; }
+  .layout { display: block; }
+  aside nav { display: flex; overflow-x: auto; gap: 5px; }
+  aside a { white-space: nowrap; }
+  main { margin: 0; width: 100%; padding: 22px 16px; }
+  .hero { padding: 32px 24px; }
+  section { padding: 22px 17px; }
+  .grid, .steps { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside>
+  <div class="brand">NEW TECH / GREEN BELT</div>
+  <h2>Leitor de Applications</h2>
+  <nav>
+    <a href="#visao">Visão geral</a>
+    <a href="#funcionamento">Funcionamento</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#configuracao">Configuração</a>
+    <a href="#tecnologias">Tecnologias</a>
+    <a href="#limitacoes">Limitações</a>
+    <a href="#golden">Golden Set</a>
+  </nav>
+</aside>
+
+<main>
+<header class="hero" id="visao">
+  <div class="eyebrow">PROJETO 01 · AUTOMAÇÃO INTELIGENTE</div>
+  <h1>Leitor de<br>Applications.</h1>
+  <p>Um workflow desenvolvido com n8n e Google Gemini para interpretar, estruturar e validar candidaturas da New Tech Intercâmbio.</p>
+  <span class="tag">DOCUMENTAÇÃO DO PROJETO</span>
+</header>
+
+<section id="funcionamento">
+  <div class="section-label">01 / VISÃO GERAL</div>
+  <h2>O que o workflow faz?</h2>
+  <p>O sistema transforma candidaturas em texto livre em registros estruturados, verificando informações e encaminhando casos que precisam de análise humana.</p>
+  <div class="steps">
+    <div class="step"><span>01</span><h3>Recebimento</h3><p>Recebe o texto de uma candidatura.</p></div>
+    <div class="step"><span>02</span><h3>Extração</h3><p>O Gemini organiza os dados em JSON.</p></div>
+    <div class="step"><span>03</span><h3>Validação</h3><p>Verifica campos obrigatórios e regras.</p></div>
+    <div class="step"><span>04</span><h3>Correção</h3><p>Tenta corrigir o JSON uma vez se estiver inválido.</p></div>
+    <div class="step"><span>05</span><h3>Classificação</h3><p>Define o status da candidatura.</p></div>
+    <div class="step"><span>06</span><h3>Armazenamento</h3><p>Registra os resultados na Data Table.</p></div>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <div class="section-label">02 / ESTRUTURA TÉCNICA</div>
+  <h2>Arquitetura do workflow</h2>
+  <div class="steps">
+    <div class="step"><span>01</span><h3>Entrada</h3><p>Recebimento do texto da candidatura.</p></div>
+    <div class="step"><span>02</span><h3>Gemini — Extração</h3><p>Interpretação e geração do JSON.</p></div>
+    <div class="step"><span>03</span><h3>Validação</h3><p>Verificação dos campos e regras de negócio.</p></div>
+    <div class="step"><span>04</span><h3>Tratamento de erros</h3><p>Tentativa adicional caso o JSON seja inválido.</p></div>
+    <div class="step"><span>05</span><h3>Classificação</h3><p>Definição do status da candidatura.</p></div>
+    <div class="step"><span>06</span><h3>Armazenamento</h3><p>Registro dos resultados na Data Table.</p></div>
+  </div>
+</section>
+
+<section id="configuracao">
+  <div class="section-label">03 / IMPLEMENTAÇÃO</div>
+  <h2>Como importar e configurar</h2>
+  <ol>
+    <li>Baixe o arquivo JSON do workflow.</li>
+    <li>No n8n, acesse <strong>Workflows → Import from File</strong>.</li>
+    <li>Selecione o arquivo JSON.</li>
+    <li>Configure as credenciais do Google Gemini e adicione sua API Key.</li>
+    <li>Configure ou selecione a Data Table, garantindo que ela tenha as colunas esperadas pelos nós de armazenamento.</li>
+    <li>Confira as conexões e referências aos recursos importados.</li>
+    <li>Execute o workflow e teste com uma candidatura de exemplo.</li>
+  </ol>
+  <div class="note"><strong>Importante:</strong> os nomes e configurações dos recursos precisam corresponder aos utilizados no workflow.</div>
+</section>
+
+<section id="tecnologias">
+  <div class="section-label">04 / STACK</div>
+  <h2>Tecnologias utilizadas</h2>
+  <div class="grid">
+    <div class="card"><h3>n8n</h3><p>Orquestração e automação do workflow.</p><a class="inline" href="https://n8n.io/" target="_blank">Site oficial ↗</a></div>
+    <div class="card"><h3>Google Gemini</h3><p>Interpretação do texto e estruturação dos dados.</p><a class="inline" href="https://ai.google.dev/" target="_blank">Documentação ↗</a></div>
+    <div class="card"><h3>JSON + Data Tables</h3><p>Estruturação e armazenamento dos resultados.</p></div>
+  </div>
+</section>
+
+<section id="limitacoes">
+  <div class="section-label">05 / TRANSPARÊNCIA</div>
+  <h2>Limitações conhecidas</h2>
+  <ul>
+    <li>A interpretação depende da qualidade do texto recebido.</li>
+    <li>O Gemini pode cometer erros na extração ou interpretação das informações.</li>
+    <li>A correção de JSON inválido possui apenas uma tentativa adicional.</li>
+    <li>A validação segue regras e um catálogo previamente definidos.</li>
+    <li>Casos incompletos ou inconsistentes dependem de revisão humana.</li>
+    <li>O sistema não verifica automaticamente a autenticidade dos documentos ou das informações fornecidas.</li>
+    <li>O workflow não possui integração completa com WhatsApp, e-mail ou sistemas externos de candidatura.</li>
+  </ul>
+</section>
+
+<section id="golden">
+  <div class="section-label">06 / TESTES E QUALIDADE</div>
+  <h2>Golden Set</h2>
+  <p>Conjunto de cinco candidaturas fictícias criado para avaliar a capacidade do workflow de interpretar, validar e classificar diferentes cenários.</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric">05</div><div class="metric-label">Casos testados</div></div>
+    <div class="card"><div class="metric">05</div><div class="metric-label">Classificações corretas</div></div>
+    <div class="card"><div class="metric">100%</div><div class="metric-label">Acurácia de classificação</div></div>
+  </div>
+
+  <h3 style="margin-top:28px">Casos de teste</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Cenário</th><th>Resultado esperado</th></tr></thead>
+    <tbody>
+      <tr><td>APP-001</td><td>Candidatura completa em português</td><td><span class="status">aprovada</span></td></tr>
+      <tr><td>APP-002</td><td>Passaporte e pagamento pendentes</td><td><span class="status review">revisao_humana</span></td></tr>
+      <tr><td>APP-003</td><td>Telefone ausente e divergência no nível de idioma</td><td><span class="status review">revisao_humana</span></td></tr>
+      <tr><td>APP-006</td><td>Múltiplos campos obrigatórios ausentes</td><td><span class="status review">revisao_humana</span></td></tr>
+      <tr><td>APP-010</td><td>Candidatura completa com informações em inglês</td><td><span class="status">aprovada</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:28px">Acurácia de classificação</h3>
+  <div style="display:flex;justify-content:space-between;font-size:13px">
+    <span>Classificações corretas</span><strong>5 de 5</strong>
+  </div>
+  <div class="progress"><div></div></div>
+
+  <h3>Observações da avaliação</h3>
+  <table>
+    <thead><tr><th>Critério</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Estrutura JSON</td><td>Válida</td></tr>
+      <tr><td>Campos principais</td><td>Consistentes</td></tr>
+      <tr><td>Classificação dos casos</td><td>5/5 corretas</td></tr>
+      <tr><td>Padronização de pendências</td><td>Precisa de ajustes</td></tr>
+      <tr><td>Validação semântica</td><td>Precisa de confirmação</td></tr>
+      <tr><td>Datas e horários</td><td>Coerentes</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <strong>Nota metodológica:</strong> os 100% representam exclusivamente a acurácia de classificação nos cinco casos testados. A precisão da extração e a consistência de todos os campos ainda precisam de avaliações adicionais.
+  </div>
+  <p>O Golden Set serve como referência para avaliar futuras alterações no workflow e identificar possíveis regressões.</p>
+</section>
+
+<footer>
+  NEW TECH INTERCÂMBIO · GREEN BELT<br>
+  Leitor de Applications — Documentação do projeto
+</footer>
+</main>
+</div>
+</body>
+</html>
